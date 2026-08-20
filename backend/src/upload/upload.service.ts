@@ -22,7 +22,7 @@ export class UploadService {
         { folder: 'task-manager' },
         (error, result) => {
           if (error) return reject(error);
-          resolve(result.secure_url);
+          resolve(result?.secure_url as string);
         }
       );
       streamifier.createReadStream(file.buffer).pipe(uploadStream);

@@ -54,7 +54,7 @@ export class TasksService {
     };
   }
 
-  async findOne(id: string, user: any): Promise<Task> {
+  async findOne(id: string, user: any): Promise<TaskDocument> {
     const task = await this.taskModel.findOne({ _id: id, user: user.userId }).exec();
     if (!task) {
       throw new NotFoundException(`Task with ID "${id}" not found`);

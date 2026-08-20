@@ -22,7 +22,7 @@ export class TasksController {
     @Request() req: any,
     @UploadedFile() file?: Express.Multer.File,
   ) {
-    let fileUrl = undefined;
+    let fileUrl: string | undefined = undefined;
     if (file) {
       fileUrl = await this.uploadService.uploadFile(file);
     }
